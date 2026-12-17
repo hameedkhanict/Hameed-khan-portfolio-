@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #08080D;
+  --color-surface: #11111B;
+  --color-accent-purple: #8B5CF6;
+  --color-accent-blue: #3B82F6;
+  --color-ink-primary: #F8FAFC;
+  --color-ink-secondary: #A1A1AA;
+}
+
+@layer base {
+  html {
+    background-color: #08080D;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #08080D;
+    color: #F8FAFC;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes ambientDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+    opacity: 0.56;
+  }
+}
+
+@keyframes ambientDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.08);
+    opacity: 0.4;
+  }
+}
+
+.ambient-orb-primary {
+  animation: ambientDriftSlow 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orb-secondary {
+  animation: ambientDriftAlt 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderAngleSpin {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+.animated-gradient-border {
+  position: relative;
+  --gradient-angle: 135deg;
+}
+
+.animated-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--gradient-angle),
+    rgba(139, 92, 246, 0.45),
+    rgba(59, 130, 246, 0.45),
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(139, 92, 246, 0.12) 70%,
+    rgba(139, 92, 246, 0.45)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: borderAngleSpin 8s linear infinite;
+}
+
+.animated-gradient-border:hover::before,
+.animated-gradient-border:focus-within::before {
+  opacity: 1;
+}
+
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track-ltr {
+  animation-play-state: paused;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.whatsapp-float-btn {
+  animation: floatGentle 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter-fade {
+  animation: pageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-orb-primary,
+  .ambient-orb-secondary,
+  .animated-gradient-border::before,
+  .marquee-track-ltr,
+  .whatsapp-float-btn,
+  .page-enter-fade {
+    animation: none;
+  }
+}
+
